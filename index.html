@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Transparent, reproducible educational housing price analytics and regression explorer.">
+<title>Housing Price Intelligence | Lavanya Nenavath</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner"><a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Housing Price Intelligence</a>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#estimate">Estimator</a><a href="#evidence">Model evidence</a><a href="https://github.com/LavanyaNenavath/House-Price-Predictor" target="_blank" rel="noopener">GitHub ↗</a></nav></div>
+</header>
+<main id="top">
+  <section class="hero" id="overview">
+    <div><p class="kicker">Housing data • exploratory regression</p><h1>What drives a house price?</h1><p>Explore area-level housing characteristics, compare baseline and regression models, and test how inputs change an educational price estimate.</p></div>
+    <div class="hero-note"><span class="small-label">Portfolio project</span><strong>Lavanya Nenavath</strong><span>Python · SQL · Machine learning</span><a href="#estimate">Try the estimator →</a></div>
+  </section>
+  <div id="load-error" class="notice" role="alert" hidden>Model results could not load. Run the analysis script or restore assets/model-data.js.</div>
+  <section class="kpis" aria-label="Model and dataset summary">
+    <article><span>Validated records</span><strong id="count">—</strong><small id="audit">Dataset quality</small></article>
+    <article><span>Median observed price</span><strong id="median">—</strong><small>Dataset, USD</small></article>
+    <article><span>Held-out MAE</span><strong id="mae">—</strong><small>Average absolute error</small></article>
+    <article><span>Held-out R²</span><strong id="r2">—</strong><small id="test-size">Test sample</small></article>
+  </section>
+  <section id="estimate" class="section">
+    <div class="section-header"><div><h2>Scenario estimator</h2><p>Adjust the five area averages. All estimates use the exported regression model.</p></div><button id="reset" type="button" class="quiet-button">Reset to typical values</button></div>
+    <div class="estimator">
+      <form id="form" class="panel" novalidate><h3>Housing inputs</h3><p class="muted">Training dataset ranges are shown beside each field.</p><div id="fields"></div>
+      <p id="input-error" class="error" aria-live="polite"></p></form>
+      <div class="panel output" aria-live="polite">
+        <p class="small-label">Estimated price · USD</p><strong class="prediction" id="prediction">—</strong>
+        <div class="range"><span>Nominal 90% calibrated range</span><b id="interval">—</b><p id="coverage">—</p></div>
+        <div class="impact"><h3>What changed from the typical scenario?</h3><p id="reference" class="muted"></p><div id="contributions"></div></div>
+        <p class="disclaimer">Educational estimate only. This dataset is not a live real-estate feed; the inputs are area averages, not a professional valuation of a home.</p>
+      </div>
+    </div>
+  </section>
+  <section id="evidence" class="section">
+    <div class="section-header"><div><h2>Model evidence</h2><p>Model comparison uses the same training-only folds. A separate holdout measures generalization.</p></div><a class="quiet-button" href="reports/metrics.json">View metrics JSON ↗</a></div>
+    <div class="evidence-grid">
+      <article class="panel"><h3>Cross-validation MAE</h3><p class="muted">Lower error is better · USD</p><div id="comparison"></div><p id="selection-note" class="muted small"></p></article>
+      <article class="panel"><h3>Price by area income quartile</h3><p class="muted">Descriptive mean observed price · lowest to highest income</p><div id="quartiles"></div><p id="quartile-note" class="muted small"></p></article>
+      <article class="panel"><h3>Price distribution</h3><p class="muted">Number of records in each price interval</p><div id="histogram"></div></article>
+      <article class="panel"><h3>Feature associations</h3><p class="muted">Pearson correlation with recorded price · −1 to +1</p><div id="correlations"></div><p class="muted small">Association does not demonstrate causation.</p></article>
+    </div>
+  </section>
+  <section class="method panel"><h2>How it works</h2><div class="steps"><div><b>Data quality</b><p>Validate numeric inputs, remove duplicate numeric rows, exclude addresses.</p></div><div><b>Train and compare</b><p id="split">Fixed seed and separate training, calibration and test splits.</p></div><div><b>Estimate and explain</b><p>Linear-family model coefficients and calibrated residuals power the estimator locally.</p></div></div><div class="links"><a href="https://github.com/LavanyaNenavath/House-Price-Predictor/blob/main/reports/INSIGHTS.md" target="_blank" rel="noopener">Analysis report ↗</a><a href="reports/model_comparison.csv">Download model comparison CSV</a><a href="reports/income_segments.csv">Download SQL results CSV</a></div></section>
+</main>
+<footer><span>Housing Price Intelligence · Lavanya Nenavath</span><span>Portfolio demonstration, not an appraisal or investment recommendation.</span></footer>
+<script src="assets/model-data.js"></script><script src="assets/app.js"></script>
+</body></html>

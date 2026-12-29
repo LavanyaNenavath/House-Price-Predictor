@@ -1,183 +1,86 @@
-# 🏠 House Price Prediction using USA Housing Dataset
+# Housing Price Intelligence
 
-# 📌 Project Overview
+**Lavanya Nenavath | Data analytics & machine learning portfolio**
 
-Predicting house prices accurately is an important challenge in the real estate market.  
-This project uses **Machine Learning techniques** to estimate house prices based on several factors such as income, population, and number of rooms.
+An educational, reproducible US housing-data analysis and interactive regression explorer. This upgraded version of House Price Predictor combines Python, SQL, model evaluation and a browser-based scenario dashboard.
 
-The model is trained using the **USA Housing Dataset** and applies **Linear Regression** to predict house prices.
+[Open dashboard locally](index.html) · [Analysis findings](reports/INSIGHTS.md) · [Notebook](HousePricePredictor.ipynb) · [Model comparison](reports/model_comparison.csv)
 
----
+![Model comparison and income-quartile analysis](reports/analysis_summary.png)
 
-# 🎯 Objective
+## Project objective
 
-The main objective of this project is to:
+Investigate how area-level housing characteristics relate to recorded prices, compare regression methods against a mean baseline, and create a transparent scenario tool that explains changes in estimated price.
 
-- Predict house prices based on housing features.
-- Understand which factors influence house prices the most.
-- Evaluate model performance using regression evaluation metrics.
+## Verified results
 
-This is a **Regression Problem** where the target variable is the **House Price**.
+| Metric | Result |
+|---|---:|
+| Valid records in checked-in CSV | 200 |
+| Median observed price | $1.20 million |
+| Selected model | Ridge regression |
+| 5-fold training CV MAE | $87,461 |
+| Held-out MAE | $79,024 |
+| Held-out RMSE | $104,685 |
+| Held-out R² | 0.887 |
+| Observed interval coverage | 82.5% (33 of 40 test records) |
 
----
+The earlier README described a 5,000-row dataset, but the actual checked-in HousingDataset.csv contains 200 rows. These results are computed from that file. R² measures explained variance on the held-out sample; it is not prediction accuracy.
 
-# 📂 Dataset Information
+## Key findings
 
-**Dataset Name:** `USA_Housing.csv`  
-**Source:** Kaggle  
+- The top area-income quartile has a mean recorded price of $1,424,512, versus $918,987 in the lowest quartile: a difference of $505,525. This is an association, not a causal effect.
+- Ridge regression and ordinary linear regression perform similarly, and both outperform the mean baseline and tree-model benchmarks on the shared training CV folds.
+- The estimator exposes linear feature contributions, observed input ranges, and a calibrated uncertainty range. The observed test coverage falls below the nominal 90% target.
 
-### Dataset Features
+## How to use
 
-| Feature | Description |
-|------|------|
-| Avg. Area Income | Average income of people living in the area |
-| Avg. Area House Age | Average age of houses in the area |
-| Avg. Area Number of Rooms | Average number of rooms per house |
-| Avg. Area Number of Bedrooms | Average number of bedrooms |
-| Area Population | Total population in the area |
-| Address | Address of the house (removed during modeling) |
-| Price | Target variable (house price) |
+### Interactive dashboard
 
-Dataset contains **~5000 records and 7 features**.
+Open `index.html` in a web browser. No server, API, or package installation is required to use the packaged results. Change the five fields, compare the estimated price with the typical scenario, and explore the analysis charts. It runs locally in JavaScript.
 
----
+To host the static dashboard with GitHub Pages, publish the repository root from its main branch. This repository does not require a deployed Python server.
 
-# ⚙️ Project Workflow
+### Reproduce the Python and SQL analysis
 
-## 1️⃣ Data Preprocessing
+From the repository root, retain the original `HousingDataset.csv` file. Install Python 3.10+ and run:
 
-- Loaded dataset using **Pandas**
-- Removed **Address column** (non-numeric)
-- Checked for missing values
-- Split dataset into:
-  - **80% Training Data**
-  - **20% Testing Data**
-
----
-
-## 2️⃣ Exploratory Data Analysis (EDA)
-
-EDA was performed using **Matplotlib and Seaborn**.
-
-The following visualizations were created:
-
-- Histogram of house prices
-- Correlation heatmap
-- Scatter plot (Price vs Income)
-- Scatter plot (Price vs Rooms)
-
-### Key Insights
-
-- **Average Area Income** strongly affects house price
-- **Number of Rooms** also shows strong correlation with price
-- Higher income areas tend to have higher house prices
-
----
-
-# 🤖 Machine Learning Model
-
-### Model Used
-**Linear Regression**
-
-Linear Regression is used to model the relationship between housing features and house price.
-
----
-
-# 📈 Model Evaluation
-
-The model performance was evaluated using the following metrics:
-
-| Metric | Value |
-|------|------|
-| MAE (Mean Absolute Error) | ~81,000 |
-| RMSE (Root Mean Squared Error) | ~102,000 |
-| R² Score | ~0.91 |
-
-### Interpretation
-
-- The model explains **~91% of the variance in house prices**
-- Predicted values are close to actual prices
-- Linear Regression performs well for this dataset
-
----
-
-# 📊 Visualizations
-
-### Distribution of House Prices
-Shows most houses fall in the **mid-price range with some high-value outliers**.
-
-### Correlation Heatmap
-Shows strong positive correlation between:
-
-- **Average Area Income**
-- **Average Area Number of Rooms**
-- **House Price**
-
-### Scatter Plot (Price vs Income)
-Higher income areas generally have **higher house prices**.
-
-### Scatter Plot (Price vs Rooms)
-Houses with **more rooms tend to be more expensive**.
-
-### Actual vs Predicted Plot
-Predicted prices closely match actual prices, indicating **good model accuracy**.
-
----
-
-# 🧰 Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-
----
-
-# 🚀 How to Run the Project
-
-1. Clone the repository
-
-```
-git clone https://github.com/your-username/house-price-prediction.git
+```bash
+python -m pip install -r requirements.txt
+python src/train.py
+python -m unittest discover -s tests -v
 ```
 
-2. Install required libraries
+To explore the notebook, install Jupyter separately (`python -m pip install notebook`), then run `jupyter notebook HousePricePredictor.ipynb` from the project root.
 
-```
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
+The script automatically regenerates the dashboard model data, reports, plots and SQL summary CSV. A custom CSV of the same schema can also be passed with `python src/train.py --data path/to/file.csv`.
 
-3. Run the Python script or Jupyter Notebook.
+## Data and methodology
 
----
+- Source: the repository's existing USA Housing educational dataset (`HousingDataset.csv`); its original redistribution rights have not been verified. The upgrade does not repackage the source CSV or addresses.
+- Features: average area income, average area house age, average number of rooms, average number of bedrooms, and area population. Target: recorded price (USD).
+- Validate completeness, numeric ranges and consistency; remove duplicate numeric rows; exclude addresses from modeling.
+- Split with seed 42 into 120 training, 40 calibration and 40 held-out test rows.
+- Compare mean baseline, linear regression, ridge regression, random forest and gradient boosting using five-fold cross-validation on training only.
+- Choose the lowest CV MAE among the portable, interpretable linear-family models. Fit on training, calibrate with absolute residuals, evaluate the held-out test once.
+- Use SQLite window functions (NTILE) for area-income quartiles. Export aggregate data, model coefficients and metrics, not individual observations.
 
-# 📌 Future Improvements
+## Files
 
-The model can be improved by using advanced machine learning algorithms such as:
+| Path | Purpose |
+|---|---|
+| `index.html`, `assets/` | Interactive responsive dashboard and model data |
+| `HousePricePredictor.ipynb` | Reproducible exploratory notebook |
+| `src/train.py` | Cleaning, model benchmarking, validation and export |
+| `sql/income_segments.sql` | Income-quartile aggregation |
+| `reports/` | Findings, charts, model metrics and aggregate CSVs |
+| `tests/test_project.py` | Data-cleaning, quantile and export consistency tests |
+| `HousingDataset.csv` | Existing input data (not included in the upgrade package) |
 
-- Random Forest Regressor
-- Gradient Boosting
-- XGBoost
+## Limitations
 
-These models may provide **higher prediction accuracy**.
+This small educational dataset lacks dates, detailed property information and independent market validation. Input values are area-level averages, not individual property specifications. The split-conformal interval targets 90% marginal coverage under exchangeability, not guaranteed coverage for every prediction. No appraisal, investment recommendation, or live market valuation is provided.
 
----
+The original PDF can remain as historical documentation; the regenerated findings and metrics in reports/ supersede earlier numbers. This portfolio upgrade was developed with AI assistance; review and run the code before presenting it in interviews.
 
-# 📜 Conclusion
-
-This project successfully built a **Linear Regression model** to predict house prices using the **USA Housing dataset**.
-
-The analysis revealed that:
-
-- **Average Area Income**
-- **Average Area Number of Rooms**
-
-are the most influential factors affecting house prices.
-
-The model achieved **high prediction accuracy**, demonstrating that regression techniques can effectively estimate real estate prices.
-
----
-
-⭐ If you like this project, consider giving the repository a **star**!
+Original repository license: MIT (see existing LICENSE). The dataset may have separate terms.
